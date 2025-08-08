@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>标准计算器</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        header nav {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .auth-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+        .auth-links a, .nav-text {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .nav-text {
+            cursor: default;
+        }
+        .auth-links a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="dropdown">
+                <button class="dropbtn">计算器</button>
+                <div class="dropdown-content">
+                    <a href="standard-calculator.html" class="active">标准</a>
+                    <a href="index.html">科学</a>
+                    <a href="function-solver.html">函数求解</a>
+                    <a href="programmer-calculator.html">程序员</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">转换器</button>
+                <div class="dropdown-content">
+                    <a href="unit-converter.html">单位转换</a>
+                    <a href="currency-converter.html">货币转换</a>
+                </div>
+            </div>
+            <a href="date-calculator.html">日期计算</a>
+            <a href="bmi-calculator.html">BMI计算</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="calculator">
+            <input type="text" id="display" disabled>
+            <div class="buttons standard-buttons">
+                <button onclick="clearDisplay()">C</button>
+                <button onclick="deleteLast()">DEL</button>
+                <button onclick="appendOperator('/')">/</button>
+                <button onclick="appendOperator('*')">*</button>
+
+                <button onclick="appendNumber('7')">7</button>
+                <button onclick="appendNumber('8')">8</button>
+                <button onclick="appendNumber('9')">9</button>
+                <button onclick="appendOperator('-')">-</button>
+
+                <button onclick="appendNumber('4')">4</button>
+                <button onclick="appendNumber('5')">5</button>
+                <button onclick="appendNumber('6')">6</button>
+                <button onclick="appendOperator('+')">+</button>
+
+                <button onclick="appendNumber('1')">1</button>
+                <button onclick="appendNumber('2')">2</button>
+                <button onclick="appendNumber('3')">3</button>
+                <button class="equals" onclick="calculateResult()">=</button>
+
+                <button class="zero" onclick="appendNumber('0')">0</button>
+                <button onclick="appendNumber('.')">.</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="standard-calculator.js"></script>
+    <script src="auth-check.js"></script>
+
+    <footer>
+        <p>&copy; 2025 多功能计算器网站. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

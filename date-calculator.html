@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日期计算</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        header nav {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .auth-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+        .auth-links a, .nav-text {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .nav-text {
+            cursor: default;
+        }
+        .auth-links a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+    <link rel="stylesheet" href="converter.css"> <!-- Reusing some styles -->
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="dropdown">
+                <button class="dropbtn">计算器</button>
+                <div class="dropdown-content">
+                    <a href="standard-calculator.html">标准</a>
+                    <a href="index.html">科学</a>
+                    <a href="function-solver.html">函数求解</a>
+                    <a href="programmer-calculator.html">程序员</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">转换器</button>
+                <div class="dropdown-content">
+                    <a href="unit-converter.html">单位转换</a>
+                    <a href="currency-converter.html">货币转换</a>
+                </div>
+            </div>
+            <a href="date-calculator.html" class="active">日期计算</a>
+            <a href="bmi-calculator.html">BMI计算</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="converter-container">
+            <h2>日期计算器</h2>
+            <div class="converter">
+                <select id="date-calc-mode">
+                    <option value="duration">计算日期间隔</option>
+                    <option value="add-subtract">增加/减少天数</option>
+                </select>
+
+                <div id="duration-mode" class="calc-mode-div">
+                    <label>开始日期: <input type="date" id="startDate"></label>
+                    <label>结束日期: <input type="date" id="endDate"></label>
+                </div>
+
+                <div id="add-subtract-mode" class="calc-mode-div" style="display: none;">
+                    <label>选择日期: <input type="date" id="baseDate"></label>
+                    <input type="number" id="days" placeholder="输入天数">
+                    <select id="operation">
+                        <option value="add">增加</option>
+                        <option value="subtract">减少</option>
+                    </select>
+                </div>
+
+                <button onclick="calculateDate()">计算</button>
+                <div id="result-display"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="date-calculator.js"></script>
+    <script src="auth-check.js"></script>
+
+    <footer>
+        <p>&copy; 2025 多功能计算器网站. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

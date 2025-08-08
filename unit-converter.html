@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>单位转换</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="converter.css">
+    <style>
+        header nav {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .auth-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+        .auth-links a, .nav-text {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .nav-text {
+            cursor: default;
+        }
+        .auth-links a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="dropdown">
+                <button class="dropbtn">计算器</button>
+                <div class="dropdown-content">
+                    <a href="standard-calculator.html">标准</a>
+                    <a href="index.html">科学</a>
+                    <a href="function-solver.html">函数求解</a>
+                    <a href="programmer-calculator.html">程序员</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">转换器</button>
+                <div class="dropdown-content">
+                    <a href="unit-converter.html" class="active">单位转换</a>
+                    <a href="currency-converter.html">货币转换</a>
+                </div>
+            </div>
+            <a href="date-calculator.html">日期计算</a>
+            <a href="bmi-calculator.html">BMI计算</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="converter-container">
+            <h2>单位转换器</h2>
+            <div class="converter">
+                <select id="category">
+                    <option value="length">长度</option>
+                    <option value="weight">重量</option>
+                    <option value="temperature">温度</option>
+                    <option value="volume">体积</option>
+                    <option value="area">面积</option>
+                    <option value="speed">速度</option>
+                    <option value="time">时间</option>
+                    <option value="power">功率</option>
+                    <option value="energy">能量</option>
+                </select>
+                <div class="converter-body">
+                    <input type="number" id="inputValue" placeholder="输入值">
+                    <select id="fromUnit">
+                        <!-- Options will be populated by JS -->
+                    </select>
+                    <span>到</span>
+                    <select id="toUnit">
+                        <!-- Options will be populated by JS -->
+                    </select>
+                    <button onclick="convert()">转换</button>
+                </div>
+                <div id="result-display"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="unit-converter.js"></script>
+    <script src="auth-check.js"></script>
+
+    <footer>
+        <p>&copy; 2025 多功能计算器网站. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>

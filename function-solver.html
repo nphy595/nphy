@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>函数求解</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        header nav {
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .auth-links {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+        }
+        .auth-links a, .nav-text {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+        .nav-text {
+            cursor: default;
+        }
+        .auth-links a:hover {
+            background-color: #ddd;
+            color: black;
+        }
+    </style>
+    <link rel="stylesheet" href="converter.css">
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/11.8.0/math.js"></script>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="dropdown">
+                <button class="dropbtn">计算器</button>
+                <div class="dropdown-content">
+                    <a href="standard-calculator.html">标准</a>
+                    <a href="index.html">科学</a>
+                    <a href="function-solver.html" class="active">函数求解</a>
+                    <a href="programmer-calculator.html">程序员</a>
+                </div>
+            </div>
+            <div class="dropdown">
+                <button class="dropbtn">转换器</button>
+                <div class="dropdown-content">
+                    <a href="unit-converter.html">单位转换</a>
+                    <a href="currency-converter.html">货币转换</a>
+                </div>
+            </div>
+            <a href="date-calculator.html">日期计算</a>
+            <a href="bmi-calculator.html">BMI计算</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="converter-container">
+            <h2>函数求解器</h2>
+            <p>输入一个包含 'x' 的方程 (例如: x^2 + 2*x - 8 = 0)</p>
+            <div class="converter-body">
+                <input type="text" id="equation" placeholder="输入方程" style="width: 70%;">
+                <button onclick="solveAndPlot()">求解并绘图</button>
+            </div>
+            <div id="result-display"></div>
+            <div id="plot" style="width:100%;max-width:600px;height:400px;"></div>
+        </div>
+    </main>
+
+    <script src="function-solver.js"></script>
+    <script src="auth-check.js"></script>
+
+    <footer>
+        <p>&copy; 2025 多功能计算器网站. All Rights Reserved.</p>
+    </footer>
+</body>
+</html>
